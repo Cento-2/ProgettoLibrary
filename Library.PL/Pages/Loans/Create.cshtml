@@ -1,0 +1,53 @@
+@page
+@model Library.PL.Pages.Loans.CreateModel
+@{
+    ViewData["Title"] = "Create Loan";
+}
+
+<h1>Create Loan</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="Loan.BookId" class="form-label">Book</label>
+                <select asp-for="Loan.BookId" asp-items="Model.BookList" class="form-select">
+                    <option value="">-- Select Book --</option>
+                </select>
+                <span asp-validation-for="Loan.BookId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Loan.MemberId" class="form-label">Member</label>
+                <select asp-for="Loan.MemberId" asp-items="Model.MemberList" class="form-select">
+                    <option value="">-- Select Member --</option>
+                </select>
+                <span asp-validation-for="Loan.MemberId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Loan.LoanDate" class="form-label">Loan Date</label>
+                <input asp-for="Loan.LoanDate" type="date" class="form-control" />
+                <span asp-validation-for="Loan.LoanDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Loan.TicketPrice" class="form-label">Ticket Price</label>
+                <input asp-for="Loan.TicketPrice" class="form-control" type="number" step="0.01" />
+                <span asp-validation-for="Loan.TicketPrice" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <button type="submit" class="btn btn-primary">Create</button>
+                <a asp-page="./Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,28 @@
+@page "{id:int}"
+@model Library.PL.Pages.Books.DetailsModel
+@{
+    ViewData["Title"] = "Book Details";
+}
+
+<h1>Book Details</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Title</dt>
+        <dd class="col-sm-10">@Model.Book.Title</dd>
+
+        <dt class="col-sm-2">Location</dt>
+        <dd class="col-sm-10">@Model.Book.Location</dd>
+
+        <dt class="col-sm-2">Book Date</dt>
+        <dd class="col-sm-10">@Model.Book.BookDate.ToShortDateString()</dd>
+
+        <dt class="col-sm-2">Available Copies</dt>
+        <dd class="col-sm-10">@Model.Book.AvailableCopies</dd>
+    </dl>
+</div>
+<div>
+    <a asp-page="./Edit" asp-route-id="@Model.Book.Id" class="btn btn-warning">Edit</a>
+    <a asp-page="./Index" class="btn btn-secondary">Back to List</a>
+</div>
